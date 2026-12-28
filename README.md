@@ -190,3 +190,8 @@ git push
 As the repository grows, it can hold both Hermes skills and other reusable skill-like
 assets, but the current install examples above apply to the Hermes-compatible skills in
 this repo.
+
+## License
+
+[MIT](LICENSE). `drone-flight-replay` bundles three.js, which is also MIT licensed; its
+notice is in `skills/drone-flight-replay/assets/app/public/vendor/THREE-LICENSE`.
