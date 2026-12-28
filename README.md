@@ -6,13 +6,30 @@ workflows, patterns, and reusable operating knowledge that I find valuable.
 
 At the moment, this repo contains:
 
+- [`drone-flight-replay`](#drone-flight-replay)
 - [`personal-data-tracker-app`](#personal-data-tracker-app)
 - [`headless-ui-kit-builder`](#headless-ui-kit-builder)
 - [`chat-embeddable-web-apps`](#chat-embeddable-web-apps)
 
+## Install in Claude Code
+
+This repository is a Claude Code plugin marketplace. Add it once:
+
+```bash
+claude plugin marketplace add bharathnayak03/skills
+```
+
+Then install any skill by name:
+
+```bash
+claude plugin install drone-flight-replay@bharathnayak-skills
+```
+
 ## Repository structure
 
 ```text
+.claude-plugin/
+  marketplace.json
 skills/
   <skill-name>/
     SKILL.md
@@ -22,6 +39,32 @@ skills/
 ```
 
 ## Current skills
+
+### `drone-flight-replay`
+
+**Description**
+
+> Turn DJI drone footage and its `.SRT` telemetry into an interactive 3D flight replay
+> in the browser, over real OpenStreetMap buildings and terrain.
+
+**Highlights**
+
+- flies the recorded GPS path in sync with the video
+- projects the footage onto the matching 3D buildings
+- orbit, chase, drone's-eye and top-down cameras with live telemetry
+- runs locally; your footage is not uploaded
+
+**Needs**
+
+- `python3` with numpy, `ffmpeg`, `node`, `curl`, and an internet connection for map data
+- clips recorded with "Video Subtitles" turned on in DJI Fly
+
+Orientation has only been checked against real footage from a DJI Neo 2. Other models
+may need manual calibration.
+
+**Path**
+
+- `skills/drone-flight-replay/SKILL.md`
 
 ### `personal-data-tracker-app`
 
@@ -141,7 +184,8 @@ git push
 
 1. Create a new folder under `skills/` named after the skill.
 2. Add a `SKILL.md` plus any supporting `references/`, `templates/`, or `scripts/` files.
-3. Update this README so the catalog stays current.
+3. Add an entry for it in `.claude-plugin/marketplace.json`.
+4. Update this README so the catalog stays current.
 
 As the repository grows, it can hold both Hermes skills and other reusable skill-like
 assets, but the current install examples above apply to the Hermes-compatible skills in

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drone flight replay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl" aria-label="3D flight replay"></canvas>
+<div id="loading">Building the city…</div>
+
+<header>
+  <nav id="clips" aria-label="Clips"></nav>
+  <div id="when"></div>
+</header>
+
+<section id="tele" aria-label="Telemetry">
+  <div class="big"><b id="alt">0</b><span>m above takeoff</span></div>
+  <div class="row"><div><b id="spd">0</b><span>km/h</span></div><div><b id="vs">0</b><span>m/s climb</span></div></div>
+  <div class="row"><div><b id="hdg">0°</b><span id="card">N</span></div><div><b id="home">0</b><span>m from start</span></div></div>
+  <p id="expo"></p>
+  <p id="note" hidden></p>
+</section>
+
+<video id="vid" playsinline muted preload="auto"></video>
+
+<footer>
+  <div id="bar">
+    <button id="play" aria-label="Play">▶</button>
+    <select id="rate" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="0.5">0.5×</option></select>
+    <span id="time">0:00</span>
+    <div id="views" role="group" aria-label="Camera">
+      <button data-v="orbit">Orbit</button><button data-v="chase">Chase</button><button data-v="eye">Drone’s eye</button><button data-v="map">Top down</button>
+    </div>
+    <label id="projl">Video on city <input id="proj" type="range" min="0" max="1" step="0.05" value="1"></label>
+  </div>
+  <div id="tl"><canvas id="prof"></canvas><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Seek"></div>
+  <small>Map © OpenStreetMap contributors · most building heights are estimated · elevation: Mapzen/AWS Terrain Tiles</small>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

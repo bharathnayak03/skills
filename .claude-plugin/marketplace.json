@@ -1,0 +1,68 @@
+{
+  "name": "bharathnayak-skills",
+  "owner": {
+    "name": "Bharath Nayak"
+  },
+  "metadata": {
+    "description": "Bharath Nayak's collection of reusable agent skills"
+  },
+  "plugins": [
+    {
+      "name": "drone-flight-replay",
+      "description": "Turn DJI drone footage and its .SRT telemetry into an interactive 3D flight replay over real OpenStreetMap buildings and terrain.",
+      "source": "./skills/drone-flight-replay",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "keywords": [
+        "drone",
+        "dji",
+        "3d",
+        "maps"
+      ]
+    },
+    {
+      "name": "personal-data-tracker-app",
+      "description": "Build personal data trackers with SQLite, a CLI, summaries and privacy-safe git. Written for Hermes Agent.",
+      "source": "./skills/personal-data-tracker-app",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "keywords": [
+        "sqlite",
+        "tracking",
+        "cli"
+      ]
+    },
+    {
+      "name": "headless-ui-kit-builder",
+      "description": "Build or retrofit reusable React UI kits with Headless UI, shared tokens and Storybook coverage.",
+      "source": "./skills/headless-ui-kit-builder",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "keywords": [
+        "react",
+        "headless-ui",
+        "design-system"
+      ]
+    },
+    {
+      "name": "chat-embeddable-web-apps",
+      "description": "Publish generated HTML as a temporary preview link through Cloudflare Tunnel.",
+      "source": "./skills/chat-embeddable-web-apps",
+      "strict": false,
+      "skills": [
+        "./"
+      ],
+      "keywords": [
+        "html",
+        "preview",
+        "cloudflared"
+      ]
+    }
+  ]
+}
